@@ -1,0 +1,24 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>Продаж авіаквитків</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <h1>✈ АвіаКаса</h1>
+    <nav>
+        <a href="/">Головна</a>
+        <a href="/flights">Рейси</a>
+        <a href="/passengers">Пасажири</a>
+        <a href="/tickets">Квитки</a>
+        <a href="/directory">Довідники</a>
+        <a href="/analytics">Аналітика</a>
+    </nav>
+</header>
+<main>
+{{template "content" .}}
+</main>
+</body>
+</html>{{end}}

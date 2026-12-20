@@ -1,0 +1,22 @@
+{{define "content"}}
+<h2>Оформлення замовлення</h2>
+<div class="cols">
+<form class="panel" method="post" action="/checkout">
+    <h3>Дані покупця</h3>
+    <label>ПІБ <input name="customer" required></label>
+    <label>Телефон <input name="phone" required></label>
+    <label>Адреса доставки <input name="address" size="40" required></label>
+    <h3>Оплата карткою</h3>
+    <label>Номер картки <input name="card" placeholder="0000 0000 0000 0000" required></label>
+    <label>Термін дії <input name="expiry" placeholder="ММ/РР" size="6" required></label>
+    <label>CVV <input name="cvv" type="password" size="4" required></label>
+    <button>Сплатити {{money .Total}}</button>
+    <p class="note">Навчальний проєкт: оплата імітується, кошти не списуються.</p>
+</form>
+<div class="panel">
+    <h3>Ваше замовлення</h3>
+    {{range .Lines}}<div>{{.Product.Name}} × {{.Qty}} = {{money .Sum}}</div>{{end}}
+    <p><b>Разом: {{money .Total}}</b></p>
+</div>
+</div>
+{{end}}

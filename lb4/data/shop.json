@@ -1,0 +1,13 @@
+{
+  "products": [
+    {"id": 1, "name": "Ноутбук Lenovo IdeaPad 5", "category": "Ноутбуки", "price": 28999, "stock": 4, "description": "14\", Ryzen 5, 16 ГБ, SSD 512 ГБ"},
+    {"id": 2, "name": "Ноутбук ASUS VivoBook 15", "category": "Ноутбуки", "price": 21499, "stock": 2, "description": "15.6\", Core i3, 8 ГБ, SSD 256 ГБ"},
+    {"id": 3, "name": "Смартфон Samsung Galaxy A55", "category": "Смартфони", "price": 15999, "stock": 6, "description": "6.6\", 8/256 ГБ, NFC"},
+    {"id": 4, "name": "Смартфон Xiaomi Redmi Note 13", "category": "Смартфони", "price": 8499, "stock": 0, "description": "6.67\", 8/128 ГБ"},
+    {"id": 5, "name": "Навушники JBL Tune 520BT", "category": "Аксесуари", "price": 1899, "stock": 10, "description": "Бездротові, до 57 годин роботи"},
+    {"id": 6, "name": "Миша Logitech M185", "category": "Аксесуари", "price": 499, "stock": 15, "description": "Бездротова, USB-приймач"},
+    {"id": 7, "name": "Монітор Dell S2421H", "category": "Монітори", "price": 6299, "stock": 3, "description": "23.8\", IPS, Full HD, 75 Гц"}
+  ],
+  "orders": [],
+  "next_id": 8
+}

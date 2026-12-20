@@ -1,0 +1,19 @@
+{{define "base"}}<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>ТехноКрамниця</title>
+    <link rel="stylesheet" href="/static/shop.css">
+</head>
+<body>
+<div class="top">
+    <a class="logo" href="/">ТехноКрамниця</a>
+    <a href="/">Каталог</a>
+    <a href="/cart">Кошик ({{.CartCount}})</a>
+    <span class="right"><a href="/admin">Товари</a> <a href="/admin/orders">Замовлення</a></span>
+</div>
+<div class="page">
+{{template "content" .Data}}
+</div>
+</body>
+</html>{{end}}

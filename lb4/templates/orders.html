@@ -1,0 +1,12 @@
+{{define "content"}}
+<h2>Оплачені замовлення</h2>
+{{range .}}
+<div class="panel">
+    <b>№{{.ID}}</b> від {{date .Created}} — {{.Customer}}, {{.Phone}}, {{.Address}}, картка {{.Card}}
+    <ul>{{range .Items}}<li>{{.Name}} × {{.Qty}} = {{money .Sum}}</li>{{end}}</ul>
+    Сума: <b>{{money .Total}}</b>
+</div>
+{{else}}
+<p>Замовлень ще немає.</p>
+{{end}}
+{{end}}

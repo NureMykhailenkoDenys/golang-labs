@@ -1,0 +1,14 @@
+{{define "content"}}
+<h2>Редагування квитка №{{.Ticket.Id}}</h2>
+<form class="box" method="post" action="/tickets/edit/{{.Ticket.Id}}">
+    <div><label>Рейс</label><select name="flight">{{range .Flights}}<option value="{{.Id}}" {{if eq .Id $.Ticket.FlightId}}selected{{end}}>{{.FlightNo}} {{.From}} → {{.To}}</option>{{end}}</select></div>
+    <div><label>Пасажир</label><select name="passenger">{{range .Passengers}}<option value="{{.Id}}" {{if eq .Id $.Ticket.PassengerId}}selected{{end}}>{{.FullName}}</option>{{end}}</select></div>
+    <div><label>Місце</label><input name="seat" size="5" value="{{.Ticket.Seat}}" required></div>
+    <div><label>Клас</label><select name="class">
+        <option {{if eq .Ticket.Class "економ"}}selected{{end}}>економ</option>
+        <option {{if eq .Ticket.Class "бізнес"}}selected{{end}}>бізнес</option>
+    </select></div>
+    <div><label>Дата продажу</label><input type="date" name="sold_at" value="{{.Ticket.SoldInput}}" required></div>
+    <button>Зберегти</button> <a href="/tickets">Скасувати</a>
+</form>
+{{end}}

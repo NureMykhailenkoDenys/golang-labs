@@ -1,0 +1,26 @@
+{{define "content"}}
+<h2>Керування товарами</h2>
+<table>
+    <tr><th>ID</th><th>Назва</th><th>Категорія</th><th>Ціна</th><th>Залишок</th><th></th></tr>
+    {{range .}}
+    <tr>
+        <td>{{.ID}}</td><td>{{.Name}}</td><td>{{.Category}}</td><td>{{money .Price}}</td><td>{{.Stock}}</td>
+        <td>
+            <form method="post" action="/admin/products/{{.ID}}/delete" onsubmit="return confirm('Видалити товар?')">
+                <button class="danger">Видалити</button>
+            </form>
+        </td>
+    </tr>
+    {{end}}
+</table>
+
+<form class="panel" method="post" action="/admin/products">
+    <h3>Новий товар</h3>
+    <label>Назва <input name="name" size="30" required></label>
+    <label>Категорія <input name="category" required></label>
+    <label>Ціна, грн <input name="price" type="number" step="0.01" min="0.01" required></label>
+    <label>Кількість <input name="stock" type="number" min="0" required></label>
+    <label>Опис <input name="description" size="50"></label>
+    <button>Додати товар</button>
+</form>
+{{end}}

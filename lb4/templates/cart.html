@@ -1,0 +1,33 @@
+{{define "content"}}
+<h2>Кошик</h2>
+{{if .Lines}}
+<table>
+    <tr><th>Товар</th><th>Ціна</th><th>Кількість</th><th>Сума</th><th></th></tr>
+    {{range .Lines}}
+    <tr>
+        <td>{{.Product.Name}}</td>
+        <td>{{money .Product.Price}}</td>
+        <td>
+            <form method="post" action="/cart/update" class="row">
+                <input type="hidden" name="id" value="{{.Product.ID}}">
+                <input type="number" name="qty" value="{{.Qty}}" min="0" style="width:60px">
+                <button>Змінити</button>
+            </form>
+        </td>
+        <td>{{money .Sum}}</td>
+        <td>
+            <form method="post" action="/cart/update">
+                <input type="hidden" name="id" value="{{.Product.ID}}">
+                <input type="hidden" name="qty" value="0">
+                <button class="danger">Прибрати</button>
+            </form>
+        </td>
+    </tr>
+    {{end}}
+    <tr class="total"><td colspan="3">Разом до сплати</td><td colspan="2">{{money .Total}}</td></tr>
+</table>
+<p><a class="button" href="/checkout">Оформити та оплатити</a></p>
+{{else}}
+<p>Кошик порожній. <a href="/">Перейти до каталогу</a></p>
+{{end}}
+{{end}}

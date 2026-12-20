@@ -1,0 +1,30 @@
+{{define "content"}}
+<h2>Продані квитки</h2>
+<table>
+    <tr><th>№</th><th>Рейс</th><th>Пасажир</th><th>Місце</th><th>Клас</th><th>Ціна, грн</th><th>Дата продажу</th><th></th></tr>
+    {{range .Tickets}}
+    <tr>
+        <td>{{.Id}}</td><td>{{.Flight}}</td><td>{{.Passenger}}</td><td>{{.Seat}}</td><td>{{.Class}}</td>
+        <td>{{printf "%.2f" .Price}}</td><td>{{.SoldText}}</td>
+        <td>
+            <a href="/tickets/edit/{{.Id}}">Змінити</a>
+            <form class="inline" method="post" action="/tickets/delete/{{.Id}}"
+                  onsubmit="return confirm('Повернути (видалити) квиток?')">
+                <button class="del">Видалити</button>
+            </form>
+        </td>
+    </tr>
+    {{end}}
+</table>
+
+<h2>Продаж квитка</h2>
+<form class="box" method="post" action="/tickets/create">
+    <div><label>Рейс</label><select name="flight">{{range .Flights}}<option value="{{.Id}}">{{.FlightNo}} {{.From}} → {{.To}}, {{.DepartureText}}</option>{{end}}</select></div>
+    <div><label>Пасажир</label><select name="passenger">{{range .Passengers}}<option value="{{.Id}}">{{.FullName}}</option>{{end}}</select></div>
+    <div><label>Місце</label><input name="seat" size="5" required></div>
+    <div><label>Клас</label><select name="class"><option>економ</option><option>бізнес</option></select></div>
+    <div><label>Дата продажу</label><input type="date" name="sold_at" value="{{.Today}}" required></div>
+    <button>Продати</button>
+    <p><small>Ціна визначається автоматично: базова ціна рейсу, для бізнес-класу - у 2 рази більша.</small></p>
+</form>
+{{end}}

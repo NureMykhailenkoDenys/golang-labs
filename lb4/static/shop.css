@@ -1,0 +1,30 @@
+body { margin: 0; font-family: "Segoe UI", Tahoma, sans-serif; background: #fafafa; color: #333; }
+.top { background: #2d6a4f; padding: 12px 30px; }
+.top a { color: #fff; text-decoration: none; margin-right: 22px; }
+.top .logo { font-weight: bold; font-size: 20px; }
+.top .right { float: right; }
+.page { padding: 10px 30px 30px; }
+h2 { color: #2d6a4f; }
+.filter a { margin-right: 10px; color: #2d6a4f; }
+.filter a.active { font-weight: bold; text-decoration: none; }
+.grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
+.item { width: 230px; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; }
+.item h3 { margin: 4px 0; font-size: 17px; }
+.item p { font-size: 13px; color: #666; height: 36px; }
+.cat { font-size: 12px; color: #999; text-transform: uppercase; }
+.price { font-size: 18px; font-weight: bold; color: #1b4332; }
+.stock { font-size: 13px; margin: 4px 0 8px; color: #40916c; }
+.stock.none { color: #b00; }
+button, .button { background: #40916c; color: #fff; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 14px; }
+button.danger { background: #c0392b; }
+table { border-collapse: collapse; background: #fff; margin: 10px 0; }
+th, td { border-bottom: 1px solid #ddd; padding: 7px 12px; text-align: left; }
+th { background: #d8f3dc; }
+tr.total td { font-weight: bold; }
+form.row { display: flex; gap: 6px; }
+.panel { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px 18px; margin: 10px 0; display: inline-block; vertical-align: top; }
+.panel label { display: block; margin: 6px 0; }
+.panel h3 { margin: 6px 0; }
+.cols { display: flex; gap: 20px; align-items: flex-start; }
+.note { font-size: 12px; color: #888; }
+.error { border-color: #c0392b; color: #c0392b; }

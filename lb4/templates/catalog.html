@@ -1,0 +1,29 @@
+{{define "content"}}
+<h2>Каталог товарів</h2>
+<div class="filter">
+    Категорія:
+    <a href="/" {{if eq .Current ""}}class="active"{{end}}>усі</a>
+    {{range .Categories}}<a href="/?category={{.}}" {{if eq . $.Current}}class="active"{{end}}>{{.}}</a>{{end}}
+</div>
+<div class="grid">
+    {{range .Products}}
+    <div class="item">
+        <div class="cat">{{.Category}}</div>
+        <h3>{{.Name}}</h3>
+        <p>{{.Description}}</p>
+        <div class="price">{{money .Price}}</div>
+        {{if gt .Stock 0}}
+        <div class="stock">В наявності: {{.Stock}} шт.</div>
+        <form method="post" action="/cart/add">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <button>До кошика</button>
+        </form>
+        {{else}}
+        <div class="stock none">Немає в наявності</div>
+        {{end}}
+    </div>
+    {{else}}
+    <p>Товарів немає.</p>
+    {{end}}
+</div>
+{{end}}

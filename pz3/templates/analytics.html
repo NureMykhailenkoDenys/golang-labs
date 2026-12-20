@@ -1,0 +1,35 @@
+{{define "content"}}
+<h2>Аналіз продажів</h2>
+<div class="cards">
+    <div class="card"><b>{{printf "%.0f" .Total}}</b>загальна виручка, грн</div>
+    <div class="card"><b>{{printf "%.0f" .AvgPrice}}</b>середня ціна квитка, грн</div>
+    <div class="card"><b>{{.Economy}} / {{.Business}}</b>економ / бізнес</div>
+</div>
+
+<h2>Популярність напрямків</h2>
+<table>
+    <tr><th>Напрямок</th><th>Продано квитків</th><th>Виручка, грн</th></tr>
+    {{range .Routes}}<tr><td>{{.Route}}</td><td>{{.Tickets}}</td><td>{{printf "%.2f" .Revenue}}</td></tr>{{end}}
+</table>
+
+<h2>Заповненість рейсів</h2>
+<table>
+    <tr><th>Рейс</th><th>Маршрут</th><th>Продано / місць</th><th>Заповненість</th></tr>
+    {{range .Loads}}
+    <tr><td>{{.FlightNo}}</td><td>{{.Route}}</td><td>{{.Sold}} / {{.Seats}}</td>
+        <td><div class="bar"><div style="width: {{printf "%.0f" .Percent}}%"></div></div> {{printf "%.1f" .Percent}} %</td></tr>
+    {{end}}
+</table>
+
+<h2>Продажі за місяцями</h2>
+<table>
+    <tr><th>Місяць</th><th>Квитків</th><th>Виручка, грн</th></tr>
+    {{range .Months}}<tr><td>{{.Month}}</td><td>{{.Tickets}}</td><td>{{printf "%.2f" .Revenue}}</td></tr>{{end}}
+</table>
+
+<h2>Найактивніші пасажири</h2>
+<table>
+    <tr><th>Пасажир</th><th>Квитків</th><th>Сума покупок, грн</th></tr>
+    {{range .Passengers}}<tr><td>{{.Name}}</td><td>{{.Tickets}}</td><td>{{printf "%.2f" .Spent}}</td></tr>{{end}}
+</table>
+{{end}}

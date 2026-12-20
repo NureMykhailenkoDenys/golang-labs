@@ -1,0 +1,13 @@
+{{define "content"}}
+<h2>Дякуємо за покупку!</h2>
+<div class="panel">
+    <p>Замовлення <b>№{{.ID}}</b> від {{date .Created}} успішно оплачено.</p>
+    <p>Покупець: {{.Customer}}, {{.Phone}}<br>Доставка: {{.Address}}<br>Картка: {{.Card}}</p>
+    <table>
+        <tr><th>Товар</th><th>Ціна</th><th>Кількість</th><th>Сума</th></tr>
+        {{range .Items}}<tr><td>{{.Name}}</td><td>{{money .Price}}</td><td>{{.Qty}}</td><td>{{money .Sum}}</td></tr>{{end}}
+        <tr class="total"><td colspan="3">Сплачено</td><td>{{money .Total}}</td></tr>
+    </table>
+    <p><a href="/">Повернутися до каталогу</a></p>
+</div>
+{{end}}

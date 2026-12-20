@@ -1,0 +1,24 @@
+{{define "content"}}
+<h2>Аеропорти</h2>
+<table>
+    <tr><th>Код</th><th>Місто</th><th>Країна</th></tr>
+    {{range .Airports}}<tr><td>{{.Code}}</td><td>{{.City}}</td><td>{{.Country}}</td></tr>{{end}}
+</table>
+<form class="box" method="post" action="/airports/create">
+    <div><label>Код IATA</label><input name="code" size="4" maxlength="3" required></div>
+    <div><label>Місто</label><input name="city" required></div>
+    <div><label>Країна</label><input name="country" required></div>
+    <button>Додати аеропорт</button>
+</form>
+
+<h2>Літаки</h2>
+<table>
+    <tr><th>Модель</th><th>Кількість місць</th></tr>
+    {{range .Aircraft}}<tr><td>{{.Model}}</td><td>{{.Seats}}</td></tr>{{end}}
+</table>
+<form class="box" method="post" action="/aircraft/create">
+    <div><label>Модель</label><input name="model" required></div>
+    <div><label>Місць</label><input type="number" name="seats" min="1" required></div>
+    <button>Додати літак</button>
+</form>
+{{end}}

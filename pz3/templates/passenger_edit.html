@@ -1,0 +1,9 @@
+{{define "content"}}
+<h2>Редагування пасажира</h2>
+<form class="box" method="post" action="/passengers/edit/{{.Id}}">
+    <div><label>ПІБ</label><input name="full_name" size="35" value="{{.FullName}}" required></div>
+    <div><label>Паспорт</label><input name="passport" value="{{.Passport}}" required></div>
+    <div><label>Телефон</label><input name="phone" value="{{.Phone}}"></div>
+    <button>Зберегти</button> <a href="/passengers">Скасувати</a>
+</form>
+{{end}}
